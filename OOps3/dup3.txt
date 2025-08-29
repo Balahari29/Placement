@@ -1,0 +1,95 @@
+regular
+//  3. RegularAccount (Extends User, Implements BankInterface)
+// • Implements:
+// o createAccount(), deposit(), withdraw(), displayDetails()
+// • Override withdraw with try-catch for:
+// o Insufficient balance (throw new Exception)
+// • Adds: static final double MIN_BALANCE = 1000
+// output:
+// 1. Create Account
+// 2. Deposit
+// 3. Withdraw
+// 4. Check Balance
+// 5. Exit.
+// Enter choice: 2
+// Enter Account Number: 1001
+// Enter Amount to Deposit: 2000
+// Deposit successful. New Balance: ₹7000
+// Transaction completed.
+ class RegularAccount extends User implements BankInterface {
+
+    static final double MIN_BALANCE = 1000;
+
+    public RegularAccount(String name, int accountNumber, double initialBalance) {
+        super(name, accountNumber, initialBalance);
+    }
+
+    @Override
+    public void createAccount(String name, double initialDeposit) {
+        System.out.println("Account created for " + name + " with initial deposit: " + initialDeposit);
+    }
+
+    @Override
+    public void deposit(double amount) {
+        if (amount <= 0) {
+            System.out.println("how poor are you?");
+            return;
+        }
+        System.out.println("Depositing " + amount + " to account " + getAccountNumber());
+        double newBalance = getBalance() + amount;
+
+        System.out.println("Deposit successful. New Balance: ₹" + newBalance);
+    }
+
+    @Override
+    public void withdraw(double amount) throws Exception {
+        try {
+            if (getBalance() - amount < MIN_BALANCE) {
+                throw new Exception("Insufficient balance");
+            }
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    @Override
+    public void displayDetails() {
+        System.out.println("Account Holder: " + getAccountHolderName());
+        System.out.println("Account Number: " + getAccountNumber());
+        System.out.println("Balance: " + getBalance());
+    }
+}
+
+
+// . PremiumAccount (Extends RegularAccount)
+// • Overridden withdraw():
+// o Allows withdrawal even below MIN_BALANCE but shows a warning.
+// • Additional method: getBonus()
+class PremiumAccount extends RegularAccount{
+    private static final double BONUS_AMOUNT = 500;
+
+    public PremiumAccount(String name, int accountNumber, double initialBalance) {
+        super(name, accountNumber, initialBalance);
+    }
+
+    @Override
+    public void withdraw(double amount) throws Exception {
+        if (getBalance() - amount < MIN_BALANCE) {
+            System.out.println("Warning: Withdrawing below minimum balance. You will receive a bonus of ₹" + BONUS_AMOUNT);
+        }
+        super.withdraw(amount);
+    }
+
+    public double getBonus() {
+        return BONUS_AMOUNT;
+    }
+
+    @Override
+    public void displayDetails() {
+        super.displayDetails();
+        System.out.println("Account Type: Premium");
+        System.out.println("Bonus Amount: ₹" + getBonus());
+    }
+
+}
